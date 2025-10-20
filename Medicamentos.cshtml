@@ -1,0 +1,41 @@
+﻿@model List<Medicamento>
+@{
+    ViewData["Title"] = "Medicamentos";
+}
+
+<div class="container">
+    <h2>Medicamentos Cadastrados</h2>
+
+    <div class="mb-3">
+        <a href="@Url.Action("CadastrarMedicamento")" class="btn btn-primary">Cadastrar Novo Medicamento</a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Dosagem</th>
+                    <th>Instruções</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var medicamento in Model)
+                {
+                    <tr>
+                        <td>@medicamento.Id</td>
+                        <td>@medicamento.Nome</td>
+                        <td>@medicamento.Dosagem</td>
+                        <td>@medicamento.Instrucoes</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">Nenhum medicamento cadastrado.</div>
+    }
+</div>

@@ -1,0 +1,43 @@
+﻿@model (int total, int tomados, int pendentes, double percentual)
+@{
+    ViewData["Title"] = "Relatório";
+}
+
+<div class="container">
+    <h2>Relatório do Sistema</h2>
+
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body text-center">
+                    <h3>@Model.total</h3>
+                    <p>Total de Agendamentos</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body text-center">
+                    <h3>@Model.tomados</h3>
+                    <p>Tomados</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body text-center">
+                    <h3>@Model.pendentes</h3>
+                    <p>Pendentes</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body text-center">
+                    <h3>@Model.percentual.ToString("F1")%</h3>
+                    <p>Taxa de Adesão</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "Sistema de Agendamentos";
+    var relatorio = ViewBag.Relatorio as (int total, int tomados, int pendentes, double percentual)?;
+}
+
+<div class="text-center">
+    <h1 class="display-4">Sistema de Controle de Medicamentos</h1>
+    <p class="lead">Gerencie pacientes, medicamentos e agendamentos de forma simples e eficiente.</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Pacientes</h5>
+                <p class="card-text">Cadastre e gerencie pacientes</p>
+                <a href="@Url.Action("Pacientes")" class="btn btn-light">Gerenciar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Medicamentos</h5>
+                <p class="card-text">Cadastre e visualize medicamentos</p>
+                <a href="@Url.Action("Medicamentos")" class="btn btn-light">Gerenciar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Agendamentos</h5>
+                <p class="card-text">Faça e acompanhe agendamentos</p>
+                <a href="@Url.Action("Agendamentos")" class="btn btn-light">Gerenciar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Relatório</h5>
+                <p class="card-text">Veja estatísticas do sistema</p>
+                <a href="@Url.Action("Relatorio")" class="btn btn-light">Visualizar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (relatorio.HasValue)
+{
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Resumo do Sistema</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <h6>Total Agendamentos</h6>
+                            <h3>@relatorio.Value.total</h3>
+                        </div>
+                        <div class="col-md-3">
+                            <h6>Tomados</h6>
+                            <h3 class="text-success">@relatorio.Value.tomados</h3>
+                        </div>
+                        <div class="col-md-3">
+                            <h6>Pendentes</h6>
+                            <h3 class="text-warning">@relatorio.Value.pendentes</h3>
+                        </div>
+                        <div class="col-md-3">
+                            <h6>Percentual de Adesão</h6>
+                            <h3 class="text-primary">@relatorio.Value.percentual.ToString("F1")%</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

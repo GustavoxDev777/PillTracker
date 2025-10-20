@@ -1,0 +1,61 @@
+﻿@model List<Agendamento>
+@using PillTracker.Models
+@{
+    ViewData["Title"] = "Agendamentos";
+}
+
+<div class="container">
+    <h2>Agendamentos</h2>
+
+    <div class="mb-3">
+        <a href="@Url.Action("FazerAgendamento")" class="btn btn-primary">Fazer Novo Agendamento</a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Paciente</th>
+                    <th>Medicamento</th>
+                    <th>Data/Hora</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var agendamento in Model)
+                {
+                    <tr>
+                        <td>@agendamento.Id</td>
+                        <td>@agendamento.Paciente.Nome</td>
+                        <td>@agendamento.Medicamento.Nome</td>
+                        <td>@agendamento.DataHora</td>
+                        <td>
+                            @if (agendamento.Tomado)
+                            {
+                                <span class="badge bg-success">TOMADO</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning">PENDENTE</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!agendamento.Tomado)
+                            {
+                                <a href="@Url.Action("MarcarComoTomado", new { id = agendamento.Id })"
+                                   class="btn btn-sm btn-success">Marcar como Tomado</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">Nenhum agendamento encontrado.</div>
+    }
+</div>

@@ -1,0 +1,31 @@
+﻿@model PillTracker.Models.Paciente
+@{
+    ViewData["Title"] = "Cadastrar Paciente";
+}
+
+<div class="container">
+    <h2>Cadastrar Paciente</h2>
+
+    <form asp-action="CadastrarPaciente" method="post">
+        <div class="form-group mb-3">
+            <label asp-for="Nome" class="form-label">Nome:</label>
+            <input asp-for="Nome" class="form-control" required />
+            <span asp-validation-for="Nome" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Telefone" class="form-label">Telefone:</label>
+            <input asp-for="Telefone" class="form-control" required />
+            <span asp-validation-for="Telefone" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="DataNascimento" class="form-label">Data de Nascimento:</label>
+            <input asp-for="DataNascimento" class="form-control" placeholder="dd/mm/aaaa" required />
+            <span asp-validation-for="DataNascimento" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Cadastrar</button>
+        <a href="@Url.Action("Pacientes")" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
